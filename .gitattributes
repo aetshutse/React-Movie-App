@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Include project test files in GitHub language statistics
+test/*.js linguist-vendored=false linguist-detectable=true
+

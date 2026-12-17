@@ -34,6 +34,11 @@ app.get("/api/movies/search", async (request, response) => {
   }
 });
 
-app.listen(port, () => {
+app.listen(port, (error) => {
+  if (error) {
+    console.error(`Failed to start Movie API on port ${port}: ${error.message}`);
+    process.exit(1);
+  }
+
   console.log(`Movie API listening on http://localhost:${port}`);
 });

@@ -2,12 +2,16 @@
 
 React Movie App is a full-stack movie discovery application built with React, Vite, Express, and Node.js. It lets users browse popular titles, search The Movie Database (TMDB), and maintain a persistent favorites watchlist in the browser through a server-side API proxy that keeps TMDB credentials out of client bundles.
 
-**[Live Demo](https://react-movie-app-phi-liart.vercel.app/)**
+**[Live Demo](https://react-movie-app-phi-liart.vercel.app/)** · **[Demo GIF](./src/assets/movie-demo.gif)**
+
+<p align="center">
+  <img src="./src/assets/movie-demo.gif" alt="React Movie App demo" width="800" />
+</p>
 
 ## Key Features
 
-- **Popular feed & title search:** Loads TMDB's current popular movies on initial visit and supports title search with loading states, error feedback, and in-flight duplicate-submit protection.
-- **Persistent browser watchlist:** Adds and removes favorite movies across views via React Context (`MovieContext`), automatically syncing selections to browser `localStorage`.
+- **Popular feed & title search:** Loads TMDB's current popular movies on initial visit with exact-dimension loading skeletons, supports title search with error/retry feedback and duplicate-submit protection, and provides a one-click reset back to popular titles.
+- **Persistent browser watchlist:** Adds and removes favorite movies across views via React Context (`MovieContext`), displaying a live saved count in the header and syncing selections to browser `localStorage`.
 - **Client-side SPA routing:** Navigates seamlessly between the discovery feed (`/`) and saved watchlist (`/favorites`) using React Router, backed by Vercel SPA rewrite rules for direct URL visits.
 - **Server-side TMDB proxy & validation:** Keeps `TMDB_API_KEY` on the server across both local Express routes and Vercel serverless functions, rejecting blank or `> 100`-character search queries (`400`) and unsupported HTTP methods (`405`).
 - **Responsive UI & accessibility touches:** Adapts the CSS Grid poster layout down to `360px` viewports, labels search controls, provides high-contrast `:focus-visible` outlines, and respects `prefers-reduced-motion: reduce`.
@@ -101,8 +105,7 @@ The repository is configured for single-project deployment on **Vercel**:
 
 - **Device-local watchlist:** Favorites live only in the current browser's `localStorage` and do not sync across devices or persist if site data is cleared.
 - **No rate limiting or caching:** Requests hit TMDB directly on every load and search; adding response caching and IP rate limiting would protect TMDB quotas under public traffic.
-- **No poster fallback or detail view:** Cards construct `image.tmdb.org/t/p/w500` URLs directly without a placeholder when `poster_path` is `null`, and display only the first page of TMDB results without pagination or a movie details page.
-- **Manual feed reset after search:** Running a search replaces the popular feed in state; returning to popular movies currently requires refreshing or re-entering the route rather than clearing the search input.
+- **Single-page feed & no detail view:** Displays the first page of TMDB results (`20` items) with poster (or fallback placeholder), title, release year, and rating, without pagination or a dedicated movie details view.
 - **Two-terminal local dev & no automated tests:** Local development requires running Express and Vite separately, and the project does not yet include automated unit or API integration tests.
 
 ## License

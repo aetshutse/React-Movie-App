@@ -132,8 +132,22 @@
 }
 
 @media (max-width: 400px) {
+  .navbar {
+    gap: var(--space-2);
+  }
+
+  .navbar-brand {
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
   .navbar-logo {
     width: var(--space-6);
     height: var(--space-6);
+  }
+
+  .nav-link {
+    gap: var(--space-1);
+    font-size: 0.8125rem;
   }
 }

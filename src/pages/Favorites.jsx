@@ -1,23 +1,22 @@
 import { Link } from "react-router-dom";
 import { useMovieContext } from "../contexts/MovieContext";
 import MovieCard from "../components/MovieCard";
-import "../css/Favorites.css";
 
 function Favorites() {
   const { favorites } = useMovieContext();
 
   return (
-    <div className="favorites">
-      <header className="favorites-header">
-        <div className="favorites-heading">
+    <div className="page-view">
+      <header className="page-header">
+        <div className="page-heading">
           <h1>Favorites</h1>
-          <p className="favorites-subtitle">
+          <p className="page-subtitle">
             Movies saved in this browser for quick access.
           </p>
         </div>
 
         <span
-          className="favorites-count tabular-nums"
+          className="meta-chip tabular-nums"
           role="status"
           aria-live="polite"
         >
@@ -25,7 +24,7 @@ function Favorites() {
         </span>
       </header>
 
-      <section className="favorites-section" aria-label="Saved favorite movies">
+      <section className="page-section" aria-label="Saved favorite movies">
         {favorites.length > 0 ? (
           <div className="movies-grid">
             {favorites.map((movie) => (
@@ -33,12 +32,12 @@ function Favorites() {
             ))}
           </div>
         ) : (
-          <div className="favorites-empty">
+          <div className="empty-state">
             <h2>No saved movies yet</h2>
             <p>
               Select the favorite toggle on any movie poster to keep it in your watchlist.
             </p>
-            <Link to="/" className="favorites-cta">
+            <Link to="/" className="btn-primary">
               Browse popular movies
             </Link>
           </div>

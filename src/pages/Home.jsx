@@ -82,11 +82,11 @@ function Home() {
   };
 
   return (
-    <div className="home">
-      <header className="home-header">
-        <div className="home-heading">
+    <div className="page-view">
+      <header className="page-header home-header">
+        <div className="page-heading">
           <h1>Discover Movies</h1>
-          <p className="home-subtitle">
+          <p className="page-subtitle">
             Browse popular releases on TMDB or search by title to build your watchlist.
           </p>
         </div>
@@ -124,12 +124,12 @@ function Home() {
         </form>
       </header>
 
-      <section className="catalog-section" aria-labelledby="catalog-heading">
+      <section className="page-section" aria-labelledby="catalog-heading">
         <div className="section-bar">
           <h2 id="catalog-heading" className="section-title">
             {activeQuery ? `Results for "${activeQuery}"` : "Popular Now"}
           </h2>
-          <span className="section-meta tabular-nums" role="status" aria-live="polite">
+          <span className="meta-chip tabular-nums" role="status" aria-live="polite">
             {loading
               ? "Loading..."
               : `${movies.length} ${movies.length === 1 ? "title" : "titles"}`}

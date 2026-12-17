@@ -82,12 +82,13 @@ Example request and response (`GET /api/movies/search?query=Inception`):
 ]
 ```
 
-## Checks & Verification
+## Checks & Testing
 
-Run these commands from the repository root:
+Run these commands from the repository root (all tests use mocks and do not require a live TMDB API key):
 
 - `node --check server/index.js` — checks local Express server syntax.
 - `node --check server/tmdb.js` — checks shared TMDB client syntax.
+- `npm test` — runs unit and API integration tests (`node --test`) for `server/tmdb.js`, `api/movies/*`, and `server/index.js`.
 - `npm run lint` — runs ESLint across `.js` and `.jsx` files (`eslint.config.js`).
 - `npm run build` — builds the production frontend bundle into `dist/`.
 - `npm run preview` — previews the built `dist/` frontend locally *(frontend only; does not start the `/api` backend)*.
@@ -106,7 +107,7 @@ The repository is configured for single-project deployment on **Vercel**:
 - **Device-local watchlist:** Favorites live only in the current browser's `localStorage` and do not sync across devices or persist if site data is cleared.
 - **No rate limiting or caching:** Requests hit TMDB directly on every load and search; adding response caching and IP rate limiting would protect TMDB quotas under public traffic.
 - **Single-page feed & no detail view:** Displays the first page of TMDB results (`20` items) with poster (or fallback placeholder), title, release year, and rating, without pagination or a dedicated movie details view.
-- **Two-terminal local dev & no automated tests:** Local development requires running Express and Vite separately, and the project does not yet include automated unit or API integration tests.
+- **Two-terminal local dev & frontend test coverage:** Local development requires running Express and Vite separately, and while the backend and serverless routes are covered by `node --test`, automated React UI tests are not yet configured.
 
 ## License
 

@@ -22,6 +22,7 @@
 .navbar-brand {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: var(--control-height);
   padding: 0 var(--space-1);
   border-radius: var(--radius-sm);
@@ -31,6 +32,14 @@
   letter-spacing: -0.02em;
   white-space: nowrap;
   transition: color var(--transition-fast);
+}
+
+.navbar-logo {
+  display: block;
+  width: var(--space-8);
+  height: var(--space-8);
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .navbar-brand:hover {
@@ -119,5 +128,12 @@
 
   .nav-link {
     padding: 0 var(--space-2);
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar-logo {
+    width: var(--space-6);
+    height: var(--space-6);
   }
 }

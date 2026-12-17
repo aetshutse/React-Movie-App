@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
 import { useMovieContext } from "../contexts/MovieContext";
+import logo from "../assets/logo.png";
 import "../css/NavBar.css";
 
 function NavBar() {
@@ -9,7 +10,15 @@ function NavBar() {
     <header className="site-header">
       <div className="navbar">
         <Link to="/" className="navbar-brand">
-          Movie App
+          <img
+            src={logo}
+            alt=""
+            className="navbar-logo"
+            width="32"
+            height="32"
+            aria-hidden="true"
+          />
+          <span>Movie App</span>
         </Link>
 
         <nav className="navbar-links" aria-label="Primary">
